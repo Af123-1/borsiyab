@@ -79,6 +79,13 @@ jobs:
           ls /opt/hostedtoolcache/flutter/ || true
           echo "--- flutter gradle plugin file ---"
           wc -l "$FLUTTER_ROOT/packages/flutter_tools/gradle/flutter.gradle" || true
+          echo "--- app gradle file inputs ---"
+          pwd
+          ls -la android/app/
+          head -20 android/app/build.gradle.kts
+          grep -n "dev.flutter" android/app/build.gradle.kts || echo "NO MATCH"
+          ls android/buildSrc/src/main/groovy/ || echo "no buildSrc"
+          ls -la pubspec.yaml
 
       - name: Build test APK (debug signing, no secrets yet)
         if: env.SIGNED != 'true'
