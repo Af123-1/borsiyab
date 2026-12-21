@@ -1,0 +1,8 @@
+# Copy this file to key.properties (same folder) and fill in your own values.
+# key.properties and your .jks keystore file must NEVER be uploaded to a
+# public repository. On GitHub Actions the workflow creates key.properties
+# from repository secrets instead — see README.md.
+storePassword=YOUR_KEYSTORE_PASSWORD
+keyPassword=YOUR_KEY_PASSWORD
+keyAlias=upload
+storeFile=upload-keystore.jks
