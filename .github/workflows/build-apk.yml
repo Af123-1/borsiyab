@@ -80,7 +80,7 @@ jobs:
           echo "--- flutter gradle plugin file ---"
           wc -l "$FLUTTER_ROOT/packages/flutter_tools/gradle/flutter.gradle" || true
 
-    - name: Build test APK (debug signing, no secrets yet)
+      - name: Build test APK (debug signing, no secrets yet)
         if: env.SIGNED != 'true'
         run: flutter build apk --debug
 
