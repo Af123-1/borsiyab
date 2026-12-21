@@ -1,1 +1,79 @@
-aW1wb3J0IGphdmEuaW8uRmlsZUlucHV0U3RyZWFtCmltcG9ydCBqYXZhLnV0aWwuUHJvcGVydGllcwoKcGx1Z2lucyB7CiAgICBpZCgiY29tLmFuZHJvaWQuYXBwbGljYXRpb24iKQogICAgLy8gVGhlIEZsdXR0ZXIgR3JhZGxlIFBsdWdpbiBtdXN0IGJlIGFwcGxpZWQgYWZ0ZXIgdGhlIEFuZHJvaWQgYW5kIEtvdGxpbiBHcmFkbGUgcGx1Z2lucy4KICAgIGlkKCJkZXYuZmx1dHRlci5mbHV0dGVyLWdyYWRsZS1wbHVnaW4iKQp9CgovLyBSZWxlYXNlIHNpZ25pbmc6IHJlYWRzIGFuZHJvaWQva2V5LnByb3BlcnRpZXMgd2hlbiBwcmVzZW50IChjcmVhdGVkIGJ5IHRoZQovLyBHaXRIdWIgQWN0aW9ucyB3b3JrZmxvdyBmcm9tIHNlY3JldHMsIG9yIGxvY2FsbHkgZnJvbSBrZXkucHJvcGVydGllcy5leGFtcGxlKS4KLy8gV2l0aG91dCBpdCwgcmVsZWFzZSBidWlsZHMgZmFsbCBiYWNrIHRvIGRlYnVnIHNpZ25pbmcgc28gdGVzdCBidWlsZHMgd29yay4KdmFsIGtleXN0b3JlUHJvcGVydGllcyA9IFByb3BlcnRpZXMoKQp2YWwga2V5c3RvcmVQcm9wZXJ0aWVzRmlsZSA9IHJvb3RQcm9qZWN0LmZpbGUoImtleS5wcm9wZXJ0aWVzIikKaWYgKGtleXN0b3JlUHJvcGVydGllc0ZpbGUuZXhpc3RzKCkpIHsKICAgIGtleXN0b3JlUHJvcGVydGllcy5sb2FkKEZpbGVJbnB1dFN0cmVhbShrZXlzdG9yZVByb3BlcnRpZXNGaWxlKSkKfQoKYW5kcm9pZCB7CiAgICBuYW1lc3BhY2UgPSAiYWYuYm9yc2l5YWIuYm9yc2l5YWIiCiAgICAvLyBmbHV0dGVyX2xvY2FsX25vdGlmaWNhdGlvbnMgdjIzIGFuZCBhbmRyb2lkeC5jb3JlIDEuMTkgcmVxdWlyZSBjb21waWxlU2RrIDM3Ky4KICAgIGNvbXBpbGVTZGsgPSAzNwogICAgbmRrVmVyc2lvbiA9IGZsdXR0ZXIubmRrVmVyc2lvbgoKICAgIGNvbXBpbGVPcHRpb25zIHsKICAgICAgICBzb3VyY2VDb21wYXRpYmlsaXR5ID0gSmF2YVZlcnNpb24uVkVSU0lPTl8xNwogICAgICAgIHRhcmdldENvbXBhdGliaWxpdHkgPSBKYXZhVmVyc2lvbi5WRVJTSU9OXzE3CiAgICAgICAgLy8gUmVxdWlyZWQgYnkgZmx1dHRlcl9sb2NhbF9ub3RpZmljYXRpb25zIHYyMyAoQUFSIG1ldGFkYXRhIGNoZWNrKS4KICAgICAgICBpc0NvcmVMaWJyYXJ5RGVzdWdhcmluZ0VuYWJsZWQgPSB0cnVlCiAgICB9CgogICAgZGVmYXVsdENvbmZpZyB7CiAgICAgICAgLy8gVE9ETzogU3BlY2lmeSB5b3VyIG93biB1bmlxdWUgQXBwbGljYXRpb24gSUQgKGh0dHBzOi8vZGV2ZWxvcGVyLmFuZHJvaWQuY29tL3N0dWRpby9idWlsZC9hcHBsaWNhdGlvbi1pZC5odG1sKS4KICAgICAgICBhcHBsaWNhdGlvbklkID0gImFmLmJvcnNpeWFiLmJvcnNpeWFiIgogICAgICAgIC8vIFlvdSBjYW4gdXBkYXRlIHRoZSBmb2xsb3dpbmcgdmFsdWVzIHRvIG1hdGNoIHlvdXIgYXBwbGljYXRpb24gbmVlZHMuCiAgICAgICAgLy8gRm9yIG1vcmUgaW5mb3JtYXRpb24sIHNlZTogaHR0cHM6Ly9mbHV0dGVyLmRldi90by9yZXZpZXctZ3JhZGxlLWNvbmZpZy4KICAgICAgICBtaW5TZGsgPSBmbHV0dGVyLm1pblNka1ZlcnNpb24KICAgICAgICB0YXJnZXRTZGsgPSBmbHV0dGVyLnRhcmdldFNka1ZlcnNpb24KICAgICAgICAvLyBVc2VzIHRoZSB2ZXJzaW9uIGNvZGUgZnJvbSBwdWJzcGVjLnlhbWwuIFdoZW4gdXNpbmcgc3BsaXQgQVBLcywgMTAwMCAqIEFCSV9WRVJTSU9OCiAgICAgICAgLy8gaXMgYWRkZWQgYXV0b21hdGljYWxseSBieSBGbHV0dGVyLiAoaHR0cHM6Ly9kZXZlbG9wZXIuYW5kcm9pZC5jb20vc3R1ZGlvL2J1aWxkL2NvbmZpZ3VyZS1hcGstc3BsaXRzI2NvbmZpZ3VyZS1BUEstdmVyc2lvbnMpCiAgICAgICAgLy8gWW91IGNhbiBmb3JjZSB1c2luZyB0aGUgdmFsdWUgb2YgdmVyc2lvbkNvZGUgYnkgc3BlY2lmeWluZyB0aGUgYC1QIGZvcmNlLXZlcnNpb24tY29kZS1pZ25vcmluZy1hYmk9dHJ1ZWAKICAgICAgICAvLyBmbGFnIGR1cmluZyBidWlsZC4KICAgICAgICB2ZXJzaW9uQ29kZSA9IGZsdXR0ZXIudmVyc2lvbkNvZGUKICAgICAgICB2ZXJzaW9uTmFtZSA9IGZsdXR0ZXIudmVyc2lvbk5hbWUKICAgIH0KCiAgICBzaWduaW5nQ29uZmlncyB7CiAgICAgICAgY3JlYXRlKCJyZWxlYXNlIikgewogICAgICAgICAgICBrZXlBbGlhcyA9IGtleXN0b3JlUHJvcGVydGllc1sia2V5QWxpYXMiXSBhcyBTdHJpbmc/CiAgICAgICAgICAgIGtleVBhc3N3b3JkID0ga2V5c3RvcmVQcm9wZXJ0aWVzWyJrZXlQYXNzd29yZCJdIGFzIFN0cmluZz8KICAgICAgICAgICAgc3RvcmVGaWxlID0ga2V5c3RvcmVQcm9wZXJ0aWVzWyJzdG9yZUZpbGUiXT8ubGV0IHsgZmlsZShpdCkgfQogICAgICAgICAgICBzdG9yZVBhc3N3b3JkID0ga2V5c3RvcmVQcm9wZXJ0aWVzWyJzdG9yZVBhc3N3b3JkIl0gYXMgU3RyaW5nPwogICAgICAgIH0KICAgIH0KCiAgICBidWlsZFR5cGVzIHsKICAgICAgICByZWxlYXNlIHsKICAgICAgICAgICAgc2lnbmluZ0NvbmZpZyA9IGlmIChrZXlzdG9yZVByb3BlcnRpZXNGaWxlLmV4aXN0cygpKSB7CiAgICAgICAgICAgICAgICBzaWduaW5nQ29uZmlncy5nZXRCeU5hbWUoInJlbGVhc2UiKQogICAgICAgICAgICB9IGVsc2UgewogICAgICAgICAgICAgICAgc2lnbmluZ0NvbmZpZ3MuZ2V0QnlOYW1lKCJkZWJ1ZyIpCiAgICAgICAgICAgIH0KICAgICAgICB9CiAgICB9Cn0KCmtvdGxpbiB7CiAgICBjb21waWxlck9wdGlvbnMgewogICAgICAgIGp2bVRhcmdldCA9IG9yZy5qZXRicmFpbnMua290bGluLmdyYWRsZS5kc2wuSnZtVGFyZ2V0LkpWTV8xNwogICAgfQp9CgpmbHV0dGVyIHsKICAgIHNvdXJjZSA9ICIuLi8uLiIKfQoKZGVwZW5kZW5jaWVzIHsKICAgIGNvcmVMaWJyYXJ5RGVzdWdhcmluZygiY29tLmFuZHJvaWQudG9vbHM6ZGVzdWdhcl9qZGtfbGliczoyLjEuNSIpCn0K
+import java.io.FileInputStream
+import java.util.Properties
+
+plugins {
+    id("com.android.application")
+    // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
+    id("dev.flutter.flutter-gradle-plugin")
+}
+
+// Release signing: reads android/key.properties when present (created by the
+// GitHub Actions workflow from secrets, or locally from key.properties.example).
+// Without it, release builds fall back to debug signing so test builds work.
+val keystoreProperties = Properties()
+val keystorePropertiesFile = rootProject.file("key.properties")
+if (keystorePropertiesFile.exists()) {
+    keystoreProperties.load(FileInputStream(keystorePropertiesFile))
+}
+
+android {
+    namespace = "af.borsiyab.borsiyab"
+    // flutter_local_notifications v23 and androidx.core 1.19 require compileSdk 37+.
+    compileSdk = 37
+    ndkVersion = flutter.ndkVersion
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+        // Required by flutter_local_notifications v23 (AAR metadata check).
+        isCoreLibraryDesugaringEnabled = true
+    }
+
+    defaultConfig {
+        // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
+        applicationId = "af.borsiyab.borsiyab"
+        // You can update the following values to match your application needs.
+        // For more information, see: https://flutter.dev/to/review-gradle-config.
+        minSdk = flutter.minSdkVersion
+        targetSdk = flutter.targetSdkVersion
+        // Uses the version code from pubspec.yaml. When using split APKs, 1000 * ABI_VERSION
+        // is added automatically by Flutter. (https://developer.android.com/studio/build/configure-apk-splits#configure-APK-versions)
+        // You can force using the value of versionCode by specifying the `-P force-version-code-ignoring-abi=true`
+        // flag during build.
+        versionCode = flutter.versionCode
+        versionName = flutter.versionName
+    }
+
+    signingConfigs {
+        create("release") {
+            keyAlias = keystoreProperties["keyAlias"] as String?
+            keyPassword = keystoreProperties["keyPassword"] as String?
+            storeFile = keystoreProperties["storeFile"]?.let { file(it) }
+            storePassword = keystoreProperties["storePassword"] as String?
+        }
+    }
+
+    buildTypes {
+        release {
+            signingConfig = if (keystorePropertiesFile.exists()) {
+                signingConfigs.getByName("release")
+            } else {
+                signingConfigs.getByName("debug")
+            }
+        }
+    }
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
+    }
+}
+
+flutter {
+    source = "../.."
+}
+
+dependencies {
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.5")
+}
