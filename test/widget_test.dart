@@ -51,7 +51,10 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byType(TextField), findsWidgets);
-    expect(find.text('Erasmus Mundus CYBERSURE'), findsWidgets);
     expect(find.text('بورسیه‌یاب'), findsWidgets);
+    // The deadline rail is taller now; scroll the home list to the cards.
+    await tester.drag(find.byType(ListView).first, const Offset(0, -320));
+    await tester.pumpAndSettle();
+    expect(find.text('Erasmus Mundus CYBERSURE'), findsWidgets);
   });
 }
