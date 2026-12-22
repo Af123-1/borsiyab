@@ -978,6 +978,8 @@ class ShareCardScreen extends StatelessWidget {
 }
 
 // -------------------------------------------------------------------- more
+/// "More" as a proper settings screen: grouped sections with headers,
+/// consistent icon rows, chevrons only where a row navigates.
 class MoreScreen extends StatelessWidget {
   const MoreScreen({super.key});
 
@@ -987,62 +989,106 @@ class MoreScreen extends StatelessWidget {
     final l = state.l;
     final theme = Theme.of(context);
     final p = state.profile;
+    final urgent = pillColors(context, Urgency.urgent);
     return SafeArea(
       child: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
         children: [
           Padding(
             padding: const EdgeInsets.only(top: 8, bottom: 4),
-            child: Text(l.tabMore, style: theme.textTheme.displaySmall),
+            child: Row(
+              children: [
+                Expanded(
+                    child: Text(l.tabMore,
+                        style: theme.textTheme.displaySmall)),
+                const ThemeToggleButton(),
+              ],
+            ),
           ),
-          SectionHeader(title: l.myProfile),
+          _SettingsHeader(title: l.myProfile),
           Card(
             child: Column(
               children: [
-                if (p.isComplete) ...[
-                  _InfoRow(
-                      icon: Icons.school_outlined,
-                      text: l.levelName(p.degree!)),
-                  _InfoRow(
-                      icon: Icons.category_outlined,
-                      text: l.fieldName(p.field!)),
-                  _InfoRow(
-                      icon: Icons.grade_outlined, text: l.gpaName(p.gpaBand!)),
-                  _InfoRow(
-                      icon: Icons.language, text: l.englishName(p.english!)),
-                  _InfoRow(
-                      icon: Icons.cake_outlined, text: l.ageName(p.ageBand!)),
-                  _InfoRow(
-                      icon: Icons.place_outlined,
-                      text: l.residenceName(p.residence!)),
-                  const Divider(height: 1),
-                ],
-                ListTile(
-                  leading: const Icon(Icons.edit_outlined),
-                  title: Text(p.isComplete ? l.editProfile : l.buildProfile),
-                  trailing: const Icon(Icons.chevron_left),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+                  child: Row(
+                    children: [
+                      Container(
+                        width: 52,
+                        height: 52,
+                        decoration: BoxDecoration(
+                          color: theme.colorScheme.primaryContainer,
+                          borderRadius: BorderRadius.circular(18),
+                        ),
+                        child: Icon(Icons.person_outline,
+                            size: 28, color: theme.colorScheme.primary),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              p.isComplete
+                                  ? l.profileReady
+                                  : l.buildProfile,
+                              style: theme.textTheme.titleMedium,
+                            ),
+                            Text(
+                              p.isComplete
+                                  ? '${l.levelName(p.degree!)} · ${l.fieldName(p.field!)}'
+                                  : l.buildProfileSub,
+                              style: theme.textTheme.bodySmall,
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                if (p.isComplete)
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
+                    child: Column(
+                      children: [
+                        _InfoRow(
+                            icon: Icons.grade_outlined,
+                            text: l.gpaName(p.gpaBand!)),
+                        _InfoRow(
+                            icon: Icons.language,
+                            text: l.englishName(p.english!)),
+                        _InfoRow(
+                            icon: Icons.cake_outlined,
+                            text: l.ageName(p.ageBand!)),
+                        _InfoRow(
+                            icon: Icons.place_outlined,
+                            text: l.residenceName(p.residence!)),
+                      ],
+                    ),
+                  ),
+                const Divider(height: 1, indent: 16, endIndent: 16),
+                _SettingsRow(
+                  icon: Icons.edit_outlined,
+                  title: p.isComplete ? l.editProfile : l.buildProfile,
                   onTap: () => openWizard(context),
                 ),
-                ListTile(
-                  leading: const Icon(Icons.notifications_none),
-                  title: Text(l.remindersTitle),
-                  trailing: const Icon(Icons.chevron_left),
+                _SettingsRow(
+                  icon: Icons.notifications_none,
+                  title: l.remindersTitle,
                   onTap: () => Navigator.of(context).push(MaterialPageRoute(
                       builder: (_) => const RemindersScreen())),
                 ),
               ],
             ),
           ),
-          SectionHeader(title: l.settings),
+          _SettingsHeader(title: l.settings),
           Card(
-            child: Padding(
-              padding: const EdgeInsets.all(16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(l.language, style: theme.textTheme.titleMedium),
-                  const SizedBox(height: 8),
-                  SegmentedButton<String>(
+            child: Column(
+              children: [
+                _SettingsChoiceRow(
+                  icon: Icons.translate,
+                  title: l.language,
+                  child: SegmentedButton<String>(
                     segments: const [
                       ButtonSegment(value: 'fa', label: Text('دری')),
                       ButtonSegment(value: 'ps', label: Text('پښتو')),
@@ -1050,10 +1096,12 @@ class MoreScreen extends StatelessWidget {
                     selected: {state.lang},
                     onSelectionChanged: (v) => state.setLang(v.first),
                   ),
-                  const SizedBox(height: 20),
-                  Text(l.appearance, style: theme.textTheme.titleMedium),
-                  const SizedBox(height: 8),
-                  SegmentedButton<String>(
+                ),
+                const Divider(height: 1, indent: 16, endIndent: 16),
+                _SettingsChoiceRow(
+                  icon: Icons.brightness_6_outlined,
+                  title: l.appearance,
+                  child: SegmentedButton<String>(
                     segments: [
                       ButtonSegment(
                           value: 'auto', label: Text(l.appearanceAuto)),
@@ -1065,47 +1113,67 @@ class MoreScreen extends StatelessWidget {
                     selected: {state.themeModeName},
                     onSelectionChanged: (v) => state.setThemeMode(v.first),
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
           ),
-          SectionHeader(title: l.about),
+          _SettingsHeader(title: l.about),
           Card(
-            child: Padding(
-              padding: const EdgeInsets.all(16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(l.aboutBody, style: theme.textTheme.bodyMedium),
-                  const SizedBox(height: 12),
-                  Text('${l.dataCheckedOn}: ${state.dataCheckedAt}',
-                      style: theme.textTheme.bodySmall),
-                ],
-              ),
+            child: Column(
+              children: [
+                Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          Container(
+                            width: 44,
+                            height: 44,
+                            decoration: BoxDecoration(
+                              color: theme.colorScheme.primary,
+                              borderRadius: BorderRadius.circular(14),
+                            ),
+                            child: Icon(Icons.school,
+                                color: theme.colorScheme.onPrimary, size: 24),
+                          ),
+                          const SizedBox(width: 12),
+                          Text(l.appName, style: theme.textTheme.titleLarge),
+                        ],
+                      ),
+                      const SizedBox(height: 12),
+                      Text(l.aboutBody, style: theme.textTheme.bodyMedium),
+                      const SizedBox(height: 12),
+                      Text('${l.dataCheckedOn}: ${state.dataCheckedAt}',
+                          style: theme.textTheme.bodySmall),
+                    ],
+                  ),
+                ),
+              ],
             ),
           ),
           const SizedBox(height: 12),
           Card(
-            color: pillColors(context, Urgency.urgent).bg,
+            color: urgent.bg,
             child: Padding(
               padding: const EdgeInsets.all(16),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Icon(Icons.shield_outlined,
-                      color: pillColors(context, Urgency.urgent).fg),
+                  Icon(Icons.shield_outlined, color: urgent.fg),
                   const SizedBox(width: 8),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(l.antiFraudTitle,
-                            style: theme.textTheme.titleMedium?.copyWith(
-                                color: pillColors(context, Urgency.urgent).fg)),
+                            style: theme.textTheme.titleMedium
+                                ?.copyWith(color: urgent.fg)),
                         const SizedBox(height: 4),
                         Text(l.antiFraudBody,
-                            style: theme.textTheme.bodyMedium?.copyWith(
-                                color: pillColors(context, Urgency.urgent).fg)),
+                            style: theme.textTheme.bodyMedium
+                                ?.copyWith(color: urgent.fg)),
                       ],
                     ),
                   ),
@@ -1113,6 +1181,97 @@ class MoreScreen extends StatelessWidget {
               ),
             ),
           ),
+        ],
+      ),
+    );
+  }
+}
+
+class _SettingsHeader extends StatelessWidget {
+  final String title;
+  const _SettingsHeader({required this.title});
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(4, 24, 4, 10),
+      child: Text(
+        title,
+        style: TextStyle(
+          fontFamily: 'Vazirmatn',
+          fontSize: 13,
+          fontWeight: FontWeight.w800,
+          color: theme.colorScheme.primary,
+        ),
+      ),
+    );
+  }
+}
+
+/// Navigating settings row: tinted icon square, title, chevron.
+class _SettingsRow extends StatelessWidget {
+  final IconData icon;
+  final String title;
+  final VoidCallback onTap;
+  const _SettingsRow(
+      {required this.icon, required this.title, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return ListTile(
+      contentPadding: const EdgeInsets.symmetric(horizontal: 16),
+      leading: Container(
+        width: 38,
+        height: 38,
+        decoration: BoxDecoration(
+          color: theme.colorScheme.primaryContainer,
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: Icon(icon, size: 20, color: theme.colorScheme.primary),
+      ),
+      title: Text(title, style: theme.textTheme.bodyLarge),
+      trailing: Icon(Icons.chevron_left,
+          color: theme.colorScheme.onSurfaceVariant),
+      onTap: onTap,
+    );
+  }
+}
+
+/// Inline-choice settings row: icon + title, control below full width.
+class _SettingsChoiceRow extends StatelessWidget {
+  final IconData icon;
+  final String title;
+  final Widget child;
+  const _SettingsChoiceRow(
+      {required this.icon, required this.title, required this.child});
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Padding(
+      padding: const EdgeInsets.all(16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Container(
+                width: 38,
+                height: 38,
+                decoration: BoxDecoration(
+                  color: theme.colorScheme.primaryContainer,
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Icon(icon, size: 20, color: theme.colorScheme.primary),
+              ),
+              const SizedBox(width: 12),
+              Text(title, style: theme.textTheme.titleMedium),
+            ],
+          ),
+          const SizedBox(height: 12),
+          SizedBox(width: double.infinity, child: child),
         ],
       ),
     );
