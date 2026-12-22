@@ -293,13 +293,15 @@ String formatDate(DateTime d) {
   return '${localNum(d.day)} ${months[d.month - 1]} ${localNum(d.year)}';
 }
 
-/// One item of the home deadline ring rail.
-class RingRailItem extends StatelessWidget {
+/// One card of the home "nearest deadlines" rail: modern deadline-first
+/// card with a soft teal-family gradient, big days-left number and a thin
+/// progress line. Gradient stays inside the one brand hue family.
+class DeadlineRailCard extends StatelessWidget {
   final Scholarship scholarship;
   final DateTime today;
   final L l;
   final VoidCallback onTap;
-  const RingRailItem(
+  const DeadlineRailCard(
       {super.key,
       required this.scholarship,
       required this.today,
@@ -309,65 +311,88 @@ class RingRailItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final left = scholarship.daysLeft(today) ?? 90;
+    final dark = theme.brightness == Brightness.dark;
+    final s = scholarship;
+    final left = s.daysLeft(today) ?? 90;
     final progress = (1 - (left.clamp(0, 90) / 90)).toDouble();
     final urgency = urgencyFor(left, expectedOrRolling: false);
     final colors = pillColors(context, urgency);
-    final name = l.isFa ? scholarship.nameFa : scholarship.namePs;
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(16),
-      child: SizedBox(
-        width: 84,
-        child: Column(
-          children: [
-            SizedBox(
-              width: 64,
-              height: 64,
-              child: Stack(
-                alignment: Alignment.center,
+    final name = l.isFa ? s.nameFa : s.namePs;
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(20),
+        child: Ink(
+          width: 156,
+          padding: const EdgeInsets.all(14),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(20),
+            gradient: LinearGradient(
+              begin: Alignment.topRight,
+              end: Alignment.bottomLeft,
+              colors: dark
+                  ? const [Palette.darkSurface3, Palette.tealDarkContainer]
+                  : const [Palette.tealTint, Palette.lightSurface],
+            ),
+            border: Border.all(color: theme.colorScheme.outline),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
                 children: [
-                  SizedBox(
-                    width: 64,
-                    height: 64,
-                    child: CircularProgressIndicator(
-                      value: progress <= 0 ? 0.02 : progress,
-                      strokeWidth: 4,
+                  TileAvatar(scholarship: s, size: 36),
+                  const Spacer(),
+                  Icon(Icons.schedule, size: 16, color: colors.fg),
+                ],
+              ),
+              const SizedBox(height: 10),
+              Text(
+                name,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: theme.textTheme.titleMedium
+                    ?.copyWith(fontSize: 14, height: 1.45),
+              ),
+              const Spacer(),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.baseline,
+                textBaseline: TextBaseline.alphabetic,
+                children: [
+                  Text(
+                    localNum(left),
+                    style: TextStyle(
+                      fontFamily: 'Vazirmatn',
+                      fontSize: 24,
+                      fontWeight: FontWeight.w800,
+                      height: 1.1,
                       color: colors.fg,
-                      backgroundColor: colors.bg,
                     ),
                   ),
-                  Text(
-                    scholarship.tileCode,
-                    style: TextStyle(
-                        fontFamily: 'Vazirmatn',
-                        fontSize: 15,
-                        fontWeight: FontWeight.w800,
-                        color: theme.colorScheme.onSurface),
+                  const SizedBox(width: 4),
+                  Flexible(
+                    child: Text(
+                      l.daysLeftLabel,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.bodySmall,
+                    ),
                   ),
                 ],
               ),
-            ),
-            const SizedBox(height: 6),
-            Text(
-              name,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              textAlign: TextAlign.center,
-              style: theme.textTheme.labelMedium,
-            ),
-            Text(
-              l.daysLeft(left),
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                  fontFamily: 'Vazirmatn',
-                  fontSize: 11.5,
-                  fontWeight: FontWeight.w700,
-                  color: colors.fg),
-            ),
-          ],
+              const SizedBox(height: 8),
+              ClipRRect(
+                borderRadius: BorderRadius.circular(4),
+                child: LinearProgressIndicator(
+                  value: progress <= 0 ? 0.03 : progress,
+                  minHeight: 4,
+                  color: colors.fg,
+                  backgroundColor: colors.bg,
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
