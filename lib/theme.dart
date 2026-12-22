@@ -14,15 +14,17 @@ class Palette {
   static const teal = Color(0xFF0F766E);
   static const tealPressed = Color(0xFF115E59);
 
-  // Dark: tonal elevation, deep desaturated teal (never neon).
-  static const darkBg = Color(0xFF0E1513);
-  static const darkSurface = Color(0xFF16201C);
-  static const darkSurface2 = Color(0xFF1C2924);
-  static const darkInk = Color(0xFFE8F0EC);
-  static const darkSecondary = Color(0xFF9DB3AA);
-  static const darkHairline = Color(0xFF26332D);
-  static const tealDark = Color(0xFF3FA08F);
-  static const tealDarkContainer = Color(0xFF123B34);
+  // Dark: designed surface, not an inversion. Deep teal-tinted ground,
+  // clear tonal steps for elevation, luminous but never neon teal.
+  static const darkBg = Color(0xFF0B1310);
+  static const darkSurface = Color(0xFF14201B);
+  static const darkSurface2 = Color(0xFF1C2C25);
+  static const darkSurface3 = Color(0xFF24382F);
+  static const darkInk = Color(0xFFEDF5F1);
+  static const darkSecondary = Color(0xFFA7BDB2);
+  static const darkHairline = Color(0xFF2B3F35);
+  static const tealDark = Color(0xFF4FB8A4);
+  static const tealDarkContainer = Color(0xFF14453B);
 
   // Semantic pill colors (always paired with a text label).
   static const urgentBg = Color(0xFFFDECEA);
@@ -124,6 +126,10 @@ ThemeData darkTheme() {
     onPrimaryContainer: Palette.darkInk,
     secondary: Palette.tealDark,
     surface: Palette.darkSurface,
+    surfaceContainerLow: Palette.darkSurface,
+    surfaceContainer: Palette.darkSurface2,
+    surfaceContainerHigh: Palette.darkSurface3,
+    surfaceContainerHighest: Palette.darkSurface3,
     onSurface: Palette.darkInk,
     onSurfaceVariant: Palette.darkSecondary,
     outline: Palette.darkHairline,
@@ -151,6 +157,12 @@ ThemeData _base(ColorScheme scheme, Color bg, Color ink, Color secondary,
       shadowColor: shadow ? const Color(0x140F766E) : Colors.transparent,
       shape: cardShape,
       margin: EdgeInsets.zero,
+    ),
+    pageTransitionsTheme: const PageTransitionsTheme(
+      builders: {
+        TargetPlatform.android: _GentlePageTransitionsBuilder(),
+        TargetPlatform.iOS: _GentlePageTransitionsBuilder(),
+      },
     ),
     appBarTheme: AppBarTheme(
       backgroundColor: bg,
@@ -220,4 +232,35 @@ ThemeData _base(ColorScheme scheme, Color bg, Color ink, Color secondary,
           (s) => s.contains(WidgetState.selected) ? scheme.primary : null),
     ),
   );
+}
+
+/// Soft, light page transition: short fade with a small rise.
+/// Cheap to render (opacity + transform only), 260ms, ease-out.
+class _GentlePageTransitionsBuilder extends PageTransitionsBuilder {
+  const _GentlePageTransitionsBuilder();
+
+  @override
+  Widget buildTransitions<T>(
+    PageRoute<T> route,
+    BuildContext context,
+    Animation<double> animation,
+    Animation<double> secondaryAnimation,
+    Widget child,
+  ) {
+    final curved = CurvedAnimation(
+      parent: animation,
+      curve: Curves.easeOutCubic,
+      reverseCurve: Curves.easeInCubic,
+    );
+    return FadeTransition(
+      opacity: curved,
+      child: SlideTransition(
+        position: Tween<Offset>(
+          begin: const Offset(0, 0.035),
+          end: Offset.zero,
+        ).animate(curved),
+        child: child,
+      ),
+    );
+  }
 }
