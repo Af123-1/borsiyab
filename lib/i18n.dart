@@ -44,6 +44,7 @@ class L {
   String daysLeft(int n) => n == 0
       ? _p('امروز آخرین روز است', 'نن وروستۍ ورځ ده')
       : _p('${localNum(n)} روز مانده', '${localNum(n)} ورځې پاتې دي');
+  String get daysLeftLabel => _p('روز مانده', 'ورځې پاتې دي');
   String get closed => _p('بسته شده', 'بند شوی');
   String get expected => _p('منتظره', 'تمه ده');
   String get rolling => _p('باز است', 'خلاص دی');
@@ -207,6 +208,11 @@ class L {
       _p('اسناد را آماده کن و اپلای کن', 'اسناد چمتو کړه او غوښتنه وکړه');
   String get nextActionFix =>
       _p('این کمبود را جبران کن', 'دا نیمګړتیا پوره کړه');
+  String get noMatchesYet => _p(
+      'فعلاً بورسیه‌ای با شرایط تو پیدا نشد. پروفایلت را چک کن یا بعداً دوباره بیا.',
+      'اوس ستا له شرایطو سره بورس ونه موندل شو. پروفایل دې وګوره یا وروسته بیا راشه.');
+  String matchesCount(int n) => _p(
+      '${localNum(n)} بورسیه برای تو', '${localNum(n)} بورسونه ستا لپاره');
 
   String reasonText(VerdictReason r) {
     final d = r.detail ?? '';
