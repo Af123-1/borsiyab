@@ -79,37 +79,129 @@ class _ShellScreenState extends State<ShellScreen> {
       ),
       bottomNavigationBar: keyboardOpen
           ? null
-          : NavigationBar(
-              selectedIndex: _index,
-              onDestinationSelected: _goTo,
-              destinations: [
-                NavigationDestination(
-                  icon: const Icon(Icons.home_outlined),
-                  selectedIcon: const Icon(Icons.home),
-                  label: l.tabHome,
-                ),
-                NavigationDestination(
-                  icon: const Icon(Icons.school_outlined),
-                  selectedIcon: const Icon(Icons.school),
-                  label: l.tabList,
-                ),
-                NavigationDestination(
-                  icon: const Icon(Icons.track_changes_outlined),
-                  selectedIcon: const Icon(Icons.track_changes),
-                  label: l.tabMatches,
-                ),
-                NavigationDestination(
-                  icon: const Icon(Icons.bookmark_border),
-                  selectedIcon: const Icon(Icons.bookmark),
-                  label: l.tabSaved,
-                ),
-                NavigationDestination(
-                  icon: const Icon(Icons.more_horiz),
-                  selectedIcon: const Icon(Icons.more_horiz),
-                  label: l.tabMore,
-                ),
+          : _BottomNav(
+              index: _index,
+              onTap: _goTo,
+              items: [
+                (Icons.home_outlined, Icons.home, l.tabHome),
+                (Icons.school_outlined, Icons.school, l.tabList),
+                (Icons.track_changes_outlined, Icons.track_changes,
+                    l.tabMatches),
+                (Icons.bookmark_border, Icons.bookmark, l.tabSaved),
+                (Icons.more_horiz, Icons.more_horiz, l.tabMore),
               ],
             ),
+    );
+  }
+}
+
+/// Modern bottom navigation: animated pill slides behind the active tab,
+/// icon scales gently, label weight/color ease over 240ms. Sits in normal
+/// layout flow (never floating) and is removed while the keyboard is open.
+class _BottomNav extends StatelessWidget {
+  final int index;
+  final ValueChanged<int> onTap;
+  final List<(IconData, IconData, String)> items;
+  const _BottomNav(
+      {required this.index, required this.onTap, required this.items});
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Container(
+      decoration: BoxDecoration(
+        color: theme.colorScheme.surface,
+        border: Border(
+            top: BorderSide(color: theme.colorScheme.outline, width: 1)),
+      ),
+      child: SafeArea(
+        top: false,
+        child: SizedBox(
+          height: 66,
+          child: Row(
+            children: [
+              for (var i = 0; i < items.length; i++)
+                Expanded(child: _navItem(context, i)),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _navItem(BuildContext context, int i) {
+    final theme = Theme.of(context);
+    final selected = i == index;
+    final (icon, selectedIcon, label) = items[i];
+    final color = selected
+        ? theme.colorScheme.primary
+        : theme.colorScheme.onSurfaceVariant;
+    return InkWell(
+      onTap: () => onTap(i),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          AnimatedContainer(
+            duration: const Duration(milliseconds: 240),
+            curve: Curves.easeOutCubic,
+            width: selected ? 56 : 40,
+            height: 30,
+            decoration: BoxDecoration(
+              color: selected
+                  ? theme.colorScheme.primaryContainer
+                  : Colors.transparent,
+              borderRadius: BorderRadius.circular(15),
+            ),
+            alignment: Alignment.center,
+            child: AnimatedScale(
+              scale: selected ? 1.12 : 1.0,
+              duration: const Duration(milliseconds: 240),
+              curve: Curves.easeOutCubic,
+              child: Icon(selected ? selectedIcon : icon,
+                  size: 22, color: color),
+            ),
+          ),
+          const SizedBox(height: 3),
+          AnimatedDefaultTextStyle(
+            duration: const Duration(milliseconds: 240),
+            style: TextStyle(
+              fontFamily: 'Vazirmatn',
+              fontSize: 11.5,
+              fontWeight: selected ? FontWeight.w800 : FontWeight.w600,
+              color: color,
+            ),
+            child: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Sun/moon toggle with a soft rotate+fade swap. Tapping switches between
+/// light and dark based on the currently effective brightness.
+class ThemeToggleButton extends StatelessWidget {
+  const ThemeToggleButton({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final state = AppScope.of(context);
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    return IconButton(
+      tooltip: dark ? state.l.appearanceLight : state.l.appearanceDark,
+      onPressed: () => state.setThemeMode(dark ? 'light' : 'dark'),
+      icon: AnimatedSwitcher(
+        duration: const Duration(milliseconds: 280),
+        transitionBuilder: (child, animation) => RotationTransition(
+          turns: Tween<double>(begin: 0.35, end: 0).animate(
+              CurvedAnimation(parent: animation, curve: Curves.easeOutCubic)),
+          child: FadeTransition(opacity: animation, child: child),
+        ),
+        child: Icon(
+          dark ? Icons.light_mode_outlined : Icons.dark_mode_outlined,
+          key: ValueKey(dark),
+        ),
+      ),
     );
   }
 }
@@ -117,7 +209,8 @@ class _ShellScreenState extends State<ShellScreen> {
 class _AppHeader extends StatelessWidget {
   final String title;
   final String? subtitle;
-  const _AppHeader({required this.title, this.subtitle});
+  final Widget? trailing;
+  const _AppHeader({required this.title, this.subtitle, this.trailing});
 
   @override
   Widget build(BuildContext context) {
@@ -147,6 +240,7 @@ class _AppHeader extends StatelessWidget {
               ],
             ),
           ),
+          ?trailing,
         ],
       ),
     );
@@ -170,7 +264,10 @@ class HomeScreen extends StatelessWidget {
       child: ListView(
         padding: const EdgeInsets.only(bottom: 24),
         children: [
-          _AppHeader(title: l.appName, subtitle: l.nearestDeadlines),
+          _AppHeader(
+              title: l.appName,
+              subtitle: l.nearestDeadlines,
+              trailing: const ThemeToggleButton()),
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
             child: TextField(
@@ -189,13 +286,13 @@ class HomeScreen extends StatelessWidget {
                   style: theme.textTheme.titleLarge),
             ),
             SizedBox(
-              height: 128,
+              height: 176,
               child: ListView.separated(
                 scrollDirection: Axis.horizontal,
-                padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+                padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
                 itemCount: nearest.length,
-                separatorBuilder: (_, _) => const SizedBox(width: 8),
-                itemBuilder: (_, i) => RingRailItem(
+                separatorBuilder: (_, _) => const SizedBox(width: 10),
+                itemBuilder: (_, i) => DeadlineRailCard(
                   scholarship: nearest[i],
                   today: state.today,
                   l: l,
@@ -204,35 +301,25 @@ class HomeScreen extends StatelessWidget {
               ),
             ),
           ],
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-            child: Card(
-              color: theme.colorScheme.primaryContainer,
-              child: ListTile(
-                contentPadding:
-                    const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                leading: Icon(Icons.track_changes,
-                    color: theme.colorScheme.primary, size: 28),
-                title: Text(
-                  state.profile.isComplete
-                      ? l.profileReady
-                      : l.buildProfile,
-                  style: theme.textTheme.titleMedium,
+          if (!state.profile.isComplete)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+              child: Card(
+                color: theme.colorScheme.primaryContainer,
+                child: ListTile(
+                  contentPadding:
+                      const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                  leading: Icon(Icons.track_changes,
+                      color: theme.colorScheme.primary, size: 28),
+                  title: Text(l.buildProfile,
+                      style: theme.textTheme.titleMedium),
+                  subtitle:
+                      Text(l.buildProfileSub, style: theme.textTheme.bodySmall),
+                  trailing: const Icon(Icons.chevron_left),
+                  onTap: () => openWizard(context),
                 ),
-                subtitle: Text(
-                  state.profile.isComplete
-                      ? l.seeMatches
-                      : l.buildProfileSub,
-                  style: theme.textTheme.bodySmall,
-                ),
-                trailing: const Icon(Icons.chevron_left),
-                onTap: () => state.profile.isComplete
-                    ? Navigator.of(context).push(MaterialPageRoute(
-                        builder: (_) => const MatchesScreen(standalone: true)))
-                    : openWizard(context),
               ),
             ),
-          ),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: SectionHeader(
@@ -501,13 +588,26 @@ class MatchesScreen extends StatelessWidget {
       );
     }
 
+    final eligible = ofKind(VerdictKind.eligible);
+    final maybe = ofKind(VerdictKind.maybe);
+    if (eligible.isEmpty && maybe.isEmpty) {
+      return EmptyState(
+        icon: Icons.track_changes,
+        message: l.noMatchesYet,
+        actionLabel: l.editProfile,
+        onAction: () => openWizard(context),
+      );
+    }
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
       children: [
-        section(l.groupEligible, ofKind(VerdictKind.eligible),
-            l.nextActionApply),
-        section(l.groupMaybe, ofKind(VerdictKind.maybe), l.nextActionFix),
-        section(l.groupNot, ofKind(VerdictKind.notEligible), ''),
+        Padding(
+          padding: const EdgeInsets.only(top: 8),
+          child: Text(l.matchesCount(eligible.length + maybe.length),
+              style: Theme.of(context).textTheme.titleLarge),
+        ),
+        section(l.groupEligible, eligible, l.nextActionApply),
+        section(l.groupMaybe, maybe, l.nextActionFix),
       ],
     );
   }
